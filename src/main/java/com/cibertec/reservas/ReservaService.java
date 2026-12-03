@@ -7,18 +7,31 @@ public class ReservaService {
     private static final String MENSAJE_EXITO =
             "El registro ha sido exitoso";
 
+    private static final String ERROR_DATOS =
+            "Debe ingresar los datos requeridos";
+
+    private static final String ERROR_HABITACION =
+            "Ingrese una habitación valida";
+
+    private static final String ERROR_CLIENTE =
+            "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+
     public String reservar(String habitacion, String cliente, LocalDate fecha) {
 
         if (habitacion == null || cliente == null || fecha == null) {
-            return "Debe ingresar los datos requeridos";
+            return ERROR_DATOS;
         }
 
         if (!habitacion.matches("[123][0-9]{2}")) {
-            return "Ingrese una habitación valida";
+            return ERROR_HABITACION;
         }
 
-        if (cliente.replaceAll("[^a-zA-ZáéíóúÁÉÍÓÚñÑ]", "").length() < 4) {
-            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        String nombreLimpio = cliente.replaceAll(
+                "[^a-zA-ZáéíóúÁÉÍÓÚñÑ]", ""
+        );
+
+        if (nombreLimpio.length() < 4) {
+            return ERROR_CLIENTE;
         }
 
         return MENSAJE_EXITO;
