@@ -4,7 +4,15 @@ import java.time.LocalDate;
 
 public class ReservaService {
 
+    private static final String MENSAJE_EXITO =
+            "El registro ha sido exitoso";
+
     public String reservar(String habitacion, String cliente, LocalDate fecha) {
-        return "El registro ha sido exitoso";
+
+        if (habitacion == null || cliente == null || fecha == null) {
+            return "Debe ingresar los datos requeridos";
+        }
+
+        return MENSAJE_EXITO;
     }
 }
