@@ -25,7 +25,9 @@ public class ReservaService {
 
     public String reservar(String habitacion, String cliente, LocalDate fecha) {
 
-        if (habitacion == null || cliente == null || fecha == null) {
+        if (habitacion == null || habitacion.isBlank()
+                || cliente == null || cliente.isBlank()
+                || fecha == null) {
             return ERROR_DATOS;
         }
 
@@ -44,6 +46,8 @@ public class ReservaService {
         if (!esFechaValida(fecha)) {
             return ERROR_FECHA;
         }
+
+
 
 
         return MENSAJE_EXITO;
