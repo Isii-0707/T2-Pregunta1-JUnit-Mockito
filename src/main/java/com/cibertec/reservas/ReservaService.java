@@ -17,6 +17,10 @@ public class ReservaService {
             return "Ingrese una habitación valida";
         }
 
+        if (cliente.replaceAll("[^a-zA-ZáéíóúÁÉÍÓÚñÑ]", "").length() < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
         return MENSAJE_EXITO;
     }
 }
