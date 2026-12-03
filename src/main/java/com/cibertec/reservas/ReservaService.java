@@ -5,6 +5,6 @@ import java.time.LocalDate;
 public class ReservaService {
 
     public String reservar(String habitacion, String cliente, LocalDate fecha) {
-        return null;
+        return "El registro ha sido exitoso";
     }
 }
