@@ -16,6 +16,9 @@ public class ReservaService {
     private static final String ERROR_CLIENTE =
             "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
 
+    private static final String ERROR_FECHA =
+            "Debe ingresar una fecha valida";
+
     public String reservar(String habitacion, String cliente, LocalDate fecha) {
 
         if (habitacion == null || cliente == null || fecha == null) {
@@ -34,6 +37,14 @@ public class ReservaService {
             return ERROR_CLIENTE;
         }
 
+
+        if (!fecha.isAfter(LocalDate.now())) {
+            return ERROR_FECHA;
+        }
+
+
         return MENSAJE_EXITO;
     }
+
+
 }
