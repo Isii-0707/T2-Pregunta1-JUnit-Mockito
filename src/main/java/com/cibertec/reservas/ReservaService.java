@@ -19,6 +19,10 @@ public class ReservaService {
     private static final String ERROR_FECHA =
             "Debe ingresar una fecha valida";
 
+    private boolean esFechaValida(LocalDate fecha) {
+        return fecha.isAfter(LocalDate.now());
+    }
+
     public String reservar(String habitacion, String cliente, LocalDate fecha) {
 
         if (habitacion == null || cliente == null || fecha == null) {
@@ -37,8 +41,7 @@ public class ReservaService {
             return ERROR_CLIENTE;
         }
 
-
-        if (!fecha.isAfter(LocalDate.now())) {
+        if (!esFechaValida(fecha)) {
             return ERROR_FECHA;
         }
 
