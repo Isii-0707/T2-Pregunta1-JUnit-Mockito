@@ -19,15 +19,9 @@ public class ReservaService {
     private static final String ERROR_FECHA =
             "Debe ingresar una fecha valida";
 
-    private boolean esFechaValida(LocalDate fecha) {
-        return fecha.isAfter(LocalDate.now());
-    }
-
     public String reservar(String habitacion, String cliente, LocalDate fecha) {
 
-        if (habitacion == null || habitacion.isBlank()
-                || cliente == null || cliente.isBlank()
-                || fecha == null) {
+        if (faltanDatos(habitacion, cliente, fecha)) {
             return ERROR_DATOS;
         }
 
@@ -47,11 +41,16 @@ public class ReservaService {
             return ERROR_FECHA;
         }
 
-
-
-
         return MENSAJE_EXITO;
     }
 
+    private boolean faltanDatos(String habitacion, String cliente, LocalDate fecha) {
+        return habitacion == null || habitacion.isBlank()
+                || cliente == null || cliente.isBlank()
+                || fecha == null;
+    }
 
+    private boolean esFechaValida(LocalDate fecha) {
+        return fecha.isAfter(LocalDate.now());
+    }
 }
