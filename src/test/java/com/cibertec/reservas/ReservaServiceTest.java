@@ -65,4 +65,23 @@ class ReservaServiceTest {
 
         assertEquals(esperado, resultado);
     }
+
+    @Test
+    void RES004_fechaInvalida() {
+
+        ReservaService servicio = new ReservaService();
+
+        String habitacion = "101";
+        String cliente = "Isaac Silva";
+        LocalDate fecha = LocalDate.now();
+
+        String esperado = "Debe ingresar una fecha valida";
+
+        String resultado = servicio.reservar(
+                habitacion, cliente, fecha
+        );
+
+
+        assertEquals(esperado, resultado);
+    }
 }
