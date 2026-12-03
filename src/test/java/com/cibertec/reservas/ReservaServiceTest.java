@@ -84,4 +84,25 @@ class ReservaServiceTest {
 
         assertEquals(esperado, resultado);
     }
+
+
+    @Test
+    void RES005_camposVacios() {
+
+        ReservaService servicio = new ReservaService();
+
+        String habitacion = "";
+        String cliente = "Isaac Silva";
+        LocalDate fecha = LocalDate.now().plusDays(1);
+
+        String esperado = "Debe ingresar los datos requeridos";
+
+
+        String resultado = servicio.reservar(
+                habitacion, cliente, fecha
+        );
+
+
+        assertEquals(esperado, resultado);
+    }
 }
